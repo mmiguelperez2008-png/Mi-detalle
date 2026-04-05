@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguien Especial</title>
+    <style>
+        :root {
+            --rosa-suave: #ffb7c5;
+            --rosa-fuerte: #ff4d6d;
+            --verde-jardin: #2d5a27;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffe5ec, #ffb7c5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #4a4a4a;
+        }
+
+        /* Jardín de Tulipanes Animado */
+        .jardin {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .tulipan {
+            width: 20px;
+            height: 40px;
+            background: var(--rosa-fuerte);
+            border-radius: 50% 50% 0 0;
+            position: relative;
+            animation: balanceo 3s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        .tulipan::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 8px;
+            width: 4px;
+            height: 60px;
+            background: var(--verde-jardin);
+        }
+
+        @keyframes balanceo {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Contenedor Principal */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid white;
+        }
+
+        h1 {
+            color: var(--rosa-fuerte);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .botones {
+            margin-top: 20px;
+        }
+
+        button {
+            background: var(--rosa-fuerte);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ff758f;
+        }
+
+        /* Reproductor oculto */
+        #musica { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="jardin" id="jardin"></div>
+
+    <div class="card">
+        <h1>Para alguien especial</h1>
+        <p id="mensaje">"Aunque nos estamos conociendo, cada momento se siente como un jardín que empieza a florecer."</p>
+        
+        <div class="botones">
+            <button onclick="cambiarMensaje()">Siguiente frase</button>
+            <button onclick="reproducir()">Escuchar algo para ti</button>
+        </div>
+    </div>
+
+    <audio id="miMusica">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Crear tulipanes automáticamente
+        const jardin = document.getElementById('jardin');
+        for (let i = 0; i < 15; i++) {
+            let t = document.createElement('div');
+            t.className = 'tulipan';
+            t.style.animationDelay = `${Math.random() * 2}s`;
+            jardin.appendChild(t);
+        }
+
+        const frases = [
+            "Me encanta la forma en la que estamos conectando.",
+            "Quiero demostrarte que mi interés es real y sincero.",
+            "Haría lo que fuera por verte sonreír cada día.",
+            "Eres esa coincidencia que no quiero dejar pasar.",
+            "Poco a poco, te vas volviendo mi persona favorita."
+        ];
+
+        let index = 0;
+        function cambiarMensaje() {
+            index = (index + 1) % frases.length;
+            document.getElementById('mensaje').innerText = `"${frases[index]}"`;
+        }
+
+        function reproducir() {
+            const audio = document.getElementById('miMusica');
+            audio.play();
+            alert("Espero que esta canción te haga pensar en nosotros...");
+        }
+    </script>
+</body>
+</html>
